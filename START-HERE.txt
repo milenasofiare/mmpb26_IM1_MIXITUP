@@ -1,0 +1,30 @@
+MIX IT UP. – Beginner-friendly source code
+
+01 index.html: homepage
+02 recipe.html: ingredients and method
+03 blog.html: cocktail cards and receipt dialog
+04 about.html: biography and creator choices
+05 contact.html: form and thank-you message
+06 impressum.html: legal information
+style.css: numbered styling sections, in original cascade order
+script.js: shared theme button
+theme-start.js: restores the saved theme before rendering
+blog.js: recipe data and receipt interactions
+contact.js: prototype form interaction (no email is sent)
+
+HOW TO USE
+Extract this folder. Copy your original images folder into it, without renaming images. Open the folder in PhpStorm and preview index.html through its local server. Google Fonts requires internet access.
+
+HOW TO READ CSS
+A selector such as .hero h1 selects the heading inside the hero.
+A dot selects a class; a hash selects an ID.
+var(--caramel) uses a named colour defined in the palette.
+@media changes styles on smaller screens.
+::after creates a decorative element, for example an arrowhead.
+html[data-theme="light"] limits a rule to light mode.
+Later CSS rules can override earlier ones; order is intentionally preserved.
+
+WHAT CHANGED
+Recovered actual source from PhpStorm HTML exports. Renamed chapter to chapter-label and added active classes while retaining aria-current. Numbered CSS headings and reduced blank lines. Removed superseded About colours. Centralized theme scripts, removed unused generic receipt markup and recipe data (the blog has its own working receipt), and simplified receipt loops. Fixed the shared script trying to access a missing dialog on Contact. Existing visual values, including the uploaded chapter strip colour, were retained. CSS is still substantial because each page has a custom layout and mobile and light-mode rules. No images were included in the upload, so visual equivalence has not been verified in a browser. Keep the original project as a backup.
+
+Images are included in this package. Open the MIX-IT-UP folder in PhpStorm.

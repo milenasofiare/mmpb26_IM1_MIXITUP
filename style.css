@@ -1,0 +1,3110 @@
+/* MIX IT UP. – Stylesheet
+
+   01  Farben und Schriften
+   02  Grundeinstellungen
+   03  Navigation
+   04  Gemeinsame Elemente
+   05  Home
+   06  Recipe
+   07  Blog
+   08  About Me
+   09  Contact
+   10  Impressum
+   11  Light Mode
+   12  Mobile (bis 600 px)
+   13  Barrierefreiheit
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap');
+
+/* 01 – Farben und Schriften */
+
+:root {
+    --brown: #1c1008;
+    --brown-medium: #30190e;
+    --brown-light: #452311;
+    --caramel: #e5b686;
+    --blue: #405e6b;
+    --black: #050505;
+    --background: var(--brown);
+    --foreground: var(--caramel);
+    --font-heading: "Anton", Impact, sans-serif;
+    --font-body: "Inter", Arial, sans-serif;
+    --arrow-color: var(--caramel);
+}
+
+html[data-theme="light"] {
+    --foreground: var(--brown);
+    --lm-beige: #bcaba0;
+    --arrow-color: var(--lm-beige);
+    --lm-navigation: #33414c;
+    --lm-intro: #485c6a;
+    --lm-trinity: #2b373f;
+    --lm-technique: #4e5559;
+    --lm-other: #626466;
+    --lm-dark: #180e08;
+    background-color: var(--lm-navigation);
+    --background: var(--lm-navigation);
+}
+
+/* 02 – Grundeinstellungen */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: clamp(12px, 1.25vw, 20px);
+    line-height: 1.3;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.08;
+}
+
+small {
+    font-size: clamp(9px, 1vw, 16px);
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* 03 – Navigation */
+
+.mobile-header,
+.mobile-back {
+    display: none;
+}
+
+header {
+    position: relative;
+    padding: 1.2vw 3.5vw 0.8vw;
+    background: var(--background);
+    color: var(--foreground);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6vw;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 10vw;
+    padding: 0.65vw 0;
+    border: 1px solid currentColor;
+    font-size: clamp(8px, 0.95vw, 15px);
+    text-align: center;
+}
+
+nav a.active,
+nav a:hover {
+    background: var(--foreground);
+    color: var(--background);
+}
+
+.chapter-label {
+    margin-top: 1.2vw;
+    font-size: clamp(8px, 0.8vw, 13px);
+}
+
+/* 04 – Gemeinsame Hero-Elemente */
+
+.hero,
+.recipe-page .recipe-hero,
+.about-page .about-hero {
+    position: relative;
+    width: 100%;
+    height: 140vw;
+    overflow: hidden;
+}
+
+.hero img,
+.recipe-page .recipe-hero img,
+.about-page .about-hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Buttons */
+
+.outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2vw;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.8vw 3.5vw;
+    border: 1px solid currentColor;
+    font-size: clamp(8px, 1vw, 16px);
+    font-weight: 400;
+}
+
+.outline span {
+    font-size: 1.2em;
+}
+
+.outline:hover {
+    background: var(--caramel);
+    color: var(--brown);
+}
+
+/* Pfeile */
+
+.hero-arrow,
+.hero-scroll,
+.recipe-arrow,
+.about-arrow {
+    position: absolute;
+    bottom: 5%;
+    right: 9.5%;
+    width: 3px;
+    height: 15%;
+    background: var(--arrow-color);
+    z-index: 3;
+    overflow: visible;
+}
+
+.hero-arrow::after,
+.hero-scroll::after,
+.recipe-arrow::after,
+.about-arrow::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-right: 2px solid var(--arrow-color);
+    border-bottom: 2px solid var(--arrow-color);
+    transform: translateX(-50%) rotate(45deg);
+    transform-origin: center;
+    box-sizing: border-box;
+}
+
+/* Footer */
+
+footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 2vw 5vw;
+    background: var(--blue);
+    color: var(--caramel);
+    font-size: clamp(8px, 1vw, 15px);
+}
+
+footer a:nth-child(2) {
+    text-align: center;
+}
+
+footer button {
+    justify-self: end;
+    background: none;
+    border: none;
+}
+
+footer a:hover,
+footer button:hover {
+    text-decoration: underline;
+}
+
+/* Rezept-Pop-ups */
+
+dialog {
+    position: fixed;
+    inset: 0;
+    width: min(440px, calc(100% - 32px));
+    max-height: 95vh;
+    margin: auto;
+    padding: 24px;
+    background: var(--caramel);
+    color: var(--brown);
+    border: none;
+    border-radius: 0;
+    font-family: var(--font-body);
+    font-size: 15px;
+    overflow-y: auto;
+}
+
+dialog:not([open]) {
+    display: none;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+dialog .close {
+    background: none;
+    border: none;
+    font-size: 18px;
+}
+
+.dialog-content {
+    margin-top: 40px;
+}
+
+.dialog-content h2 {
+    font-size: 36px;
+    margin-bottom: 16px;
+}
+
+.dialog-content h3 {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.dialog-content p {
+    margin-bottom: 10px;
+}
+
+.dialog-content hr {
+    width: 60%;
+    border: none;
+    border-top: 1px solid currentColor;
+    margin: 24px 0;
+}
+
+.dialog-content ul,
+.dialog-content ol {
+    list-style: none;
+}
+
+.dialog-content li {
+    margin-bottom: 10px;
+}
+
+.ingredients li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.barcode {
+    height: 32px;
+    margin-top: 20px;
+    background: repeating-linear-gradient(
+            90deg,
+            var(--brown) 0px,
+            var(--brown) 3px,
+            transparent 3px,
+            transparent 5px,
+            var(--brown) 5px,
+            var(--brown) 6px,
+            transparent 6px,
+            transparent 10px
+    );
+}
+
+/* 05 – Home */
+
+.hero {
+    background: var(--black);
+}
+
+.hero img {
+    object-position: 65% center;
+    z-index: 0;
+}
+
+.hero h1,
+.hero .hero-title,
+.hero h1.sr {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: none;
+    font-family: var(--font-heading);
+    font-size: 21vw;
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: var(--caramel);
+    z-index: 1;
+}
+
+/* Intro */
+
+.intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 66vw;
+    padding: 5vw 3.5vw 4vw;
+    background: var(--background);
+    text-align: left;
+}
+
+.intro h2 {
+    font-size: 16vw;
+    letter-spacing: -0.025em;
+    color: var(--foreground);
+}
+
+.intro p {
+    margin-top: 2.5vw;
+    font-size: 3vw;
+    color: var(--blue);
+}
+
+.intro .outline {
+    margin-top: auto;
+}
+
+/* Text- und Bildbereiche */
+
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr)
+        minmax(0, 1fr);
+    min-height: 63vw;
+    background: var(--brown-medium);
+    color: var(--caramel);
+}
+
+.split .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 3.5vw 3vw;
+}
+
+.split .copy > small {
+    display: block;
+    margin-bottom: 2vw;
+    color: var(--blue);
+}
+
+.split h2 {
+    font-size: 5.8vw;
+    line-height: 1.15;
+    margin-bottom: 3.5vw;
+}
+
+.split p {
+    max-width: 90%;
+    font-size: clamp(10px, 1.35vw, 20px);
+    line-height: 1.3;
+    margin-bottom: 3vw;
+}
+
+.split > img {
+    width: 100%;
+    height: 100%;
+    min-height: 63vw;
+    object-fit: cover;
+    object-position: center;
+}
+
+.split.reverse > img {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.split.reverse .copy {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* The Holy Trinity */
+
+.trinity {
+    padding: 3.5vw;
+    background: var(--brown-medium);
+    color: var(--caramel);
+    text-align: left;
+}
+
+.trinity small {
+    display: block;
+    margin-bottom: 1.5vw;
+    color: var(--blue);
+}
+
+.trinity h2 {
+    font-size: 5.5vw;
+    margin-bottom: 3.5vw;
+}
+
+.trinity p {
+    width: 44%;
+    max-width: 650px;
+    font-size: clamp(10px, 1.35vw, 20px);
+}
+
+/* Flavours */
+
+.flavours {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    background: var(--black);
+    color: var(--caramel);
+}
+
+.flavours article {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.flavours img {
+    width: 100%;
+    height: 37vw;
+    object-fit: cover;
+    object-position: center;
+}
+
+.flavours h3 {
+    position: absolute;
+    bottom: 3vw;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.7vw;
+    font-size: 3vw;
+}
+
+.flavours h3 small {
+    font-family: var(--font-body);
+    font-size: clamp(7px, 0.9vw, 14px);
+    font-weight: 400;
+}
+
+/* Technique */
+
+.split.reverse:not(.black) {
+    background: var(--brown-medium);
+}
+
+.tech {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2vw;
+    width: 100%;
+}
+
+.tech > div {
+    padding-right: 1vw;
+    font-size: clamp(9px, 1.1vw, 17px);
+    line-height: 1.3;
+}
+
+.tech > div:not(:last-child) {
+    border-right: 1px solid var(--caramel);
+}
+
+.tech h3 {
+    font-size: 2.8vw;
+    margin-bottom: 1vw;
+}
+
+/* Other Creations */
+
+.split.other {
+    background: var(--brown-light);
+    color: var(--caramel);
+}
+
+.split.other .outline {
+    margin-bottom: 5vw;
+}
+
+.split.other p {
+    margin-bottom: 0;
+}
+
+/* Your Local Bartender */
+
+.split.black {
+    background: var(--black);
+    color: var(--caramel);
+}
+
+.split.black > img {
+    object-position: center;
+}
+
+.split.black h2 {
+    margin-bottom: 2vw;
+}
+
+/* Ending */
+
+.end {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    height: 37vw;
+    padding: 0 1vw;
+    background: var(--caramel);
+    color: var(--blue);
+    overflow: hidden;
+}
+
+.end h2 {
+    font-size: 14.5vw;
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+    text-align: right;
+}
+
+/* 06 – Recipe */
+
+body.recipe-page {
+    --recipe-dark: var(--brown);
+    --recipe-brown: #28160d;
+    --recipe-caramel: var(--caramel);
+    --recipe-blue: #405b69;
+    --recipe-black: #090503;
+    background: var(--recipe-dark);
+    color: var(--recipe-caramel);
+}
+
+.recipe-page main {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Hero */
+
+.recipe-page .recipe-hero {
+    margin: 0;
+    padding: 0;
+    background: #090503;
+}
+
+.recipe-page .recipe-hero img {
+    display: block;
+    object-position: 57% center;
+}
+
+.recipe-page .recipe-hero-title {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: auto;
+    z-index: 2;
+    margin: 0;
+    padding: 0;
+    font-size: 20vw;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    writing-mode: horizontal-tb;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: #e5b686;
+    transform-origin: top right;
+    transform: rotate(90deg) translateX(100%);
+}
+
+/* Ingredients */
+
+.recipe-page .recipe-ingredients {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 2.8vw 6vw 4.8vw;
+    background: var(--recipe-dark);
+    color: var(--recipe-caramel);
+}
+
+.mobile-receipt {
+    display: none;
+}
+
+.recipe-page .recipe-back {
+    display: inline-block;
+    margin: 0 0 2vw;
+    color: var(--recipe-caramel);
+    font-size: 1vw;
+    text-decoration: none;
+}
+
+.recipe-page .ingredients-heading {
+    margin: 0 2.3vw 4.5vw;
+    padding: 0;
+}
+
+.recipe-page .ingredients-heading h2 {
+    margin: 0;
+    padding: 0;
+    font-size: 5.8vw;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-align: left;
+    text-transform: none;
+    color: var(--recipe-caramel);
+}
+
+.recipe-page .ingredients-heading p {
+    max-width: 43vw;
+    margin: 0.8vw 0 0;
+    font-size: 1.3vw;
+    line-height: 1.3;
+    color: var(--recipe-blue);
+}
+
+.recipe-page .ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    margin: 0 2.3vw;
+    padding: 0;
+}
+
+.recipe-page .ingredient {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.recipe-page .ingredient h3 {
+    display: flex;
+    align-items: flex-end;
+    min-height: 8vw;
+    margin: 0 0 2.2vw;
+    padding: 0 1.7vw;
+    font-size: 3.2vw;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-align: left;
+    text-transform: none;
+    color: var(--recipe-caramel);
+}
+
+.recipe-page .ingredient:first-child h3 {
+    padding-left: 0;
+}
+
+.recipe-page .ingredient-copy {
+    flex: 1;
+    min-height: 26.5vw;
+    padding: 1vw 1.7vw 0;
+    border-right: 1px solid rgba(229, 182, 134, 0.4);
+}
+
+.recipe-page .ingredient:first-child .ingredient-copy {
+    padding-left: 0;
+}
+
+.recipe-page .ingredient:last-child .ingredient-copy {
+    border-right: none;
+}
+
+.recipe-page .ingredient-copy p {
+    margin: 0 0 1.4vw;
+    font-size: 1.3vw;
+    line-height: 1.25;
+    text-align: left;
+    color: var(--recipe-caramel);
+}
+
+.recipe-page .ingredient-copy .ingredient-amount {
+    margin-bottom: 1.8vw;
+}
+
+/* Recipe Steps */
+
+.recipe-page .recipe-method {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 6vw 6vw 10vw;
+    background: linear-gradient(
+            to bottom,
+            #452311 0 15%,
+            #3e2010 15% 28%,
+            #371c0e 28% 40%,
+            #30190c 40% 53%,
+            #29150a 53% 65%,
+            #221108 65% 78%,
+            #1b0d06 78% 100%
+    );
+    color: var(--recipe-caramel);
+}
+
+.recipe-page .recipe-step {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 80%;
+    min-height: 23.8vw;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.recipe-page .recipe-step h2 {
+    margin: 0 0 1vw;
+    padding: 0;
+    font-size: 5.8vw;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--recipe-caramel);
+}
+
+.recipe-page .recipe-step p {
+    margin: 0;
+    padding: 0;
+    font-size: 1.3vw;
+    line-height: 1.3;
+    color: var(--recipe-caramel);
+}
+
+.recipe-page .recipe-step strong {
+    font-weight: 700;
+}
+
+.recipe-page .recipe-step hr {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin: 3.5vw 0 0;
+    padding: 0;
+    border: none;
+    background: rgba(229, 182, 134, 0.35);
+}
+
+.recipe-page .step-left {
+    margin-right: auto;
+    text-align: left;
+}
+
+.recipe-page .step-left h2,
+.recipe-page .step-left p {
+    text-align: left;
+}
+
+.recipe-page .step-right {
+    margin-left: auto;
+    text-align: right;
+}
+
+.recipe-page .step-right h2,
+.recipe-page .step-right p {
+    text-align: right;
+}
+
+.recipe-page .recipe-step:last-child {
+    min-height: 17vw;
+}
+
+/* Final Cocktail */
+
+.recipe-page .recipe-final {
+    display: grid;
+    grid-template-columns: 53% 47%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--recipe-black);
+}
+
+.recipe-page .recipe-final-copy {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 4.5vw;
+}
+
+.recipe-page .recipe-final-copy p {
+    max-width: 41vw;
+    margin: 0;
+    font-size: 1.3vw;
+    line-height: 1.3;
+    text-align: left;
+    color: var(--recipe-caramel);
+}
+
+.recipe-page .recipe-final img {
+    display: block;
+    width: 100%;
+    height: 60vw;
+    margin: 0;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Ending */
+
+.recipe-page .recipe-ending {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    width: 100%;
+    height: 37vw;
+    margin: 0;
+    padding: 0;
+    background: var(--recipe-caramel);
+    overflow: hidden;
+}
+
+.recipe-page .recipe-ending h2 {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    font-size: 14vw;
+    line-height: 0.8;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+    text-align: right;
+    color: var(--recipe-blue);
+}
+
+/* 07 – Blog */
+
+body.cocktail-blog {
+    --blog-dark: var(--brown);
+    --blog-caramel: var(--caramel);
+    --blog-blue: #405b69;
+    --blog-heading: var(--font-heading, "Anton", Impact, sans-serif);
+    --blog-body: var(--font-body, Arial, sans-serif);
+    margin: 0;
+    padding: 0;
+    background: var(--blog-dark);
+    color: var(--blog-caramel);
+    font-family: var(--blog-body);
+}
+
+.cocktail-blog a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cocktail-blog button {
+    font-family: var(--blog-body);
+    cursor: pointer;
+}
+
+/* Main Layout */
+
+.cocktail-blog .files-main {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 5vw 4.5vw 7.6vw;
+}
+
+.cocktail-blog .files-back {
+    display: inline-block;
+    margin: 0 0 1.4vw;
+    font-size: 1.05vw;
+    font-weight: 400;
+}
+
+.cocktail-blog .files-back:hover {
+    text-decoration: underline;
+}
+
+.cocktail-blog .files-title {
+    position: static;
+    margin: 0;
+    padding: 0;
+    font-family: var(--blog-heading);
+    font-size: 8.7vw;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--blog-caramel);
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.cocktail-blog .files-intro {
+    margin: 5.1vw 0 3vw;
+    font-family: var(--blog-body);
+    font-size: 1.8vw;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--blog-caramel);
+}
+
+/* Cocktail Grid */
+
+.cocktail-blog .files-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3.2vw;
+    row-gap: 5.5vw;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.cocktail-blog .files-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+.cocktail-blog .files-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+}
+
+.cocktail-blog .files-label {
+    margin: 1vw 0 1.8vw;
+    font-family: var(--blog-body);
+    font-size: 1.05vw;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--blog-caramel);
+}
+
+.cocktail-blog .files-card h2 {
+    margin: 0 0 1.8vw;
+    padding: 0;
+    font-family: var(--blog-heading);
+    font-size: 4.05vw;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--blog-caramel);
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.cocktail-blog .files-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 3.75vw;
+    margin: auto 0 0;
+    padding: 0.9vw 1.3vw;
+    background: var(--blog-caramel);
+    color: var(--blog-dark);
+    border: 1px solid var(--blog-caramel);
+    border-radius: 0;
+    font-family: var(--blog-body);
+    font-size: 1.05vw;
+    font-weight: 400;
+    text-align: left;
+}
+
+.cocktail-blog .files-button span {
+    font-size: 1.4em;
+    line-height: 1;
+}
+
+.cocktail-blog .files-button:hover {
+    background: var(--blog-dark);
+    color: var(--blog-caramel);
+}
+
+/* Footer */
+
+.cocktail-blog .files-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 2vw 4.5vw;
+    background: var(--blog-blue);
+    color: var(--blog-caramel);
+    font-family: var(--blog-body);
+    font-size: 1.3vw;
+}
+
+.cocktail-blog .files-footer a:nth-child(2) {
+    text-align: center;
+}
+
+.cocktail-blog .files-footer button {
+    justify-self: end;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    border: none;
+    font-size: inherit;
+}
+
+/* Recipe Receipts */
+
+.cocktail-blog #files-receipt {
+    position: fixed;
+    inset: 0;
+    width: 440px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: 16px 24px 24px;
+    background: #e5b686;
+    color: #1c1008;
+    border: none;
+    border-radius: 0;
+    font-family: var(--blog-body);
+    font-size: 15.5px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: left;
+    overflow-y: auto;
+}
+
+.cocktail-blog #files-receipt:not([open]) {
+    display: none;
+}
+
+.cocktail-blog #files-receipt::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+}
+
+.cocktail-blog .ticket-back {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #1c1008;
+    border: none;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.cocktail-blog .ticket-content {
+    margin-top: 44px;
+    padding: 0;
+}
+
+.cocktail-blog .ticket-title {
+    margin: 0 0 16px;
+    padding: 0;
+    font-family: var(--blog-heading);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #1c1008;
+}
+
+.cocktail-blog .ticket-order {
+    margin: 0;
+    font-family: var(--blog-body);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.cocktail-blog .ticket-content hr {
+    display: block;
+    width: 60%;
+    height: 1px;
+    margin: 20px 0;
+    background: #68452e;
+    border: none;
+}
+
+.cocktail-blog .ticket-content h3 {
+    margin: 0 0 10px;
+    padding: 0;
+    font-family: var(--blog-body);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1c1008;
+}
+
+.cocktail-blog .ticket-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 10px;
+    padding: 0;
+    font-size: 15.5px;
+    line-height: 20px;
+}
+
+.cocktail-blog .ticket-row:last-child {
+    margin-bottom: 0;
+}
+
+.cocktail-blog .ticket-row span:last-child {
+    white-space: nowrap;
+    text-align: right;
+}
+
+.cocktail-blog .ticket-step {
+    margin: 0 0 10px;
+    padding: 0;
+    font-size: 15.5px;
+    line-height: 20px;
+}
+
+.cocktail-blog .ticket-step:last-child {
+    margin-bottom: 0;
+}
+
+.cocktail-blog .ticket-serve {
+    margin: 24px 0 16px;
+    padding: 0;
+    font-family: var(--blog-heading);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #1c1008;
+}
+
+.cocktail-blog .ticket-barcode {
+    display: block;
+    width: 100%;
+    height: 30px;
+    margin: 0;
+    background: repeating-linear-gradient(
+            90deg,
+            #1c1008 0px 3px,
+            transparent 3px 6px,
+            #1c1008 6px 8px,
+            transparent 8px 11px,
+            #1c1008 11px 12px,
+            transparent 12px 15px,
+            #1c1008 15px 19px,
+            transparent 19px 22px,
+            #1c1008 22px 24px,
+            transparent 24px 27px,
+            #1c1008 27px 28px,
+            transparent 28px 31px,
+            #1c1008 31px 34px,
+            transparent 34px 37px
+    );
+}
+
+/* 08 – About Me */
+
+.about-page .about-hero {
+    background: var(--black);
+}
+
+.about-page .about-hero img {
+    object-position: center;
+}
+
+.about-page .about-hero h1 {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: auto;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    font-size: 22vw;
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+    writing-mode: horizontal-tb;
+    white-space: nowrap;
+    text-align: left;
+    color: var(--caramel);
+    transform-origin: top right;
+    transform: rotate(90deg) translateX(100%);
+    z-index: 2;
+}
+
+/* Biography */
+
+.about-page .about-bio {
+    padding: 6.5vw 4vw 1.5vw;
+    background: #30190e;
+    color: var(--caramel);
+}
+
+.about-page .about-back {
+    display: inline-block;
+    margin-bottom: 4.5vw;
+    font-size: clamp(9px, 1vw, 16px);
+}
+
+.about-page .about-back:hover {
+    text-decoration: underline;
+}
+
+.about-page .bio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr)
+        minmax(0, 1fr);
+    align-items: center;
+    gap: 8vw;
+    padding: 0 1vw;
+}
+.about-page .bio-text h2 {
+    font-size: clamp(18px, 2.5vw, 36px);
+    line-height: 1.15;
+    margin-bottom: 1em;
+}
+.about-page .bio-text {
+    max-width: 100%;
+    font-size: clamp(11px, 1.35vw, 21px);
+    line-height: 1.25;
+    text-align: justify;
+}
+
+.about-page .bio-text p {
+    margin-bottom: 1.5vw;
+}
+
+.about-page .bio-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5vw;
+}
+
+.about-page .bio-links .outline {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19vw;
+    padding: 1vw 2vw;
+    font-size: clamp(9px, 1.2vw, 18px);
+}
+
+.about-page .bio-links .outline span {
+    position: absolute;
+    right: 2vw;
+}
+
+.about-page .about-section-label {
+    margin-top: 1.5vw;
+    font-size: clamp(10px, 1.6vw, 24px);
+    color: var(--blue);
+}
+
+/* Creators Choice */
+
+.about-page .creators-choice {
+    background: #452311;
+    color: var(--caramel);
+}
+
+.about-page .creators-heading {
+    padding: 7.5vw 4vw 2vw;
+}
+
+.about-page .creators-heading h2 {
+    font-size: 5.8vw;
+    line-height: 1.25;
+}
+
+.about-page .creators-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+}
+
+.about-page .creator-cocktail {
+    display: grid;
+    grid-template-rows: 15vw 43vw;
+    min-width: 0;
+}
+
+.about-page .creator-info {
+    padding: 0 2vw 1vw 4.5vw;
+}
+
+.about-page .creator-info h3 {
+    font-size: 3.1vw;
+    line-height: 1.2;
+}
+
+.about-page .creator-info p {
+    margin-top: 0.4vw;
+    font-size: clamp(9px, 1.3vw, 19px);
+}
+
+.about-page .creator-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3vw 3vw 8vw;
+    background: #0b0502;
+}
+
+.about-page .creator-image img {
+    width: 100%;
+    height: 21vw;
+    object-fit: contain;
+    object-position: center;
+}
+
+.about-page .creator-image .outline {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19vw;
+    margin-top: auto;
+    padding: 1vw 2vw;
+    font-size: clamp(8px, 1.1vw, 17px);
+}
+
+.about-page .creator-image .outline span {
+    position: absolute;
+    right: 2vw;
+}
+
+/* Ending */
+
+.about-page .about-end {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    height: 32vw;
+    padding: 0;
+    background: var(--caramel);
+    color: var(--blue);
+    overflow: hidden;
+}
+
+.about-page .about-end h2 {
+    font-size: 14.5vw;
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+    text-align: right;
+}
+
+/* 09 – Contact */
+
+.contact-page {
+    --contact-caramel: var(--caramel);
+    --contact-blue: #405b69;
+    --contact-dark: var(--brown);
+    background: var(--contact-dark);
+}
+
+/* Hero */
+
+.contact-page .contact-hero {
+    position: relative;
+    width: 100%;
+    height: 79.5vw;
+    background-image: url("images/bgcont.png");
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.contact-page .contact-back {
+    position: absolute;
+    top: 8.5%;
+    left: 4.2%;
+    font-size: 1vw;
+    text-decoration: none;
+    color: var(--contact-caramel);
+}
+
+.contact-page .contact-content {
+    position: absolute;
+    top: 19.5%;
+    left: 10.3%;
+    width: 58.8%;
+}
+
+.contact-page .contact-content h1 {
+    margin: 0;
+    font-family: var(--font-heading, Impact, sans-serif);
+    font-size: 6vw;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: var(--contact-caramel);
+}
+
+.contact-page .contact-intro {
+    width: 72%;
+    margin: 0.3vw 0 2vw;
+    font-size: 1.35vw;
+    line-height: 1.15;
+    color: var(--contact-caramel);
+}
+
+/* Contact Form */
+
+.contact-page .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 3.4vw;
+    width: 100%;
+}
+
+.contact-page .contact-name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5.2vw;
+    margin-bottom: 0.7vw;
+}
+
+.contact-page .contact-form input,
+.contact-page .contact-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    border: 1px solid rgba(229, 182, 134, 0.6);
+    border-radius: 0;
+    background: rgba(28, 16, 8, 0.3);
+    color: var(--contact-caramel);
+    font-family: inherit;
+    font-size: 1.3vw;
+    font-weight: 600;
+    outline: none;
+}
+
+.contact-page .contact-form input {
+    height: 3.8vw;
+    padding: 0 1vw;
+    text-align: center;
+}
+
+.contact-page .contact-form input::placeholder {
+    color: var(--contact-caramel);
+    opacity: 1;
+}
+
+.contact-page .contact-form textarea {
+    height: 13.3vw;
+    padding: 1.5vw;
+    text-align: center;
+    resize: none;
+}
+
+.contact-page .contact-form textarea::placeholder {
+    color: var(--contact-caramel);
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.contact-page .contact-form textarea:placeholder-shown {
+    padding-top: 5.8vw;
+}
+
+.contact-page .contact-form input:focus,
+.contact-page .contact-form textarea:focus {
+    border-color: var(--contact-caramel);
+    background: rgba(28, 16, 8, 0.65);
+}
+
+.contact-page .contact-submit {
+    align-self: flex-start;
+    margin-top: -1vw;
+    width: 16.2vw;
+    height: 3.6vw;
+    padding: 0;
+    border: 1px solid var(--contact-caramel);
+    border-radius: 0;
+    background: var(--contact-caramel);
+    color: var(--contact-dark);
+    font-family: inherit;
+    font-size: 1.3vw;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.contact-page .contact-submit:hover {
+    background: var(--contact-dark);
+    color: var(--contact-caramel);
+}
+
+/* Success Message */
+
+.contact-page .contact-success {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 29vw;
+    border: 1px solid rgba(229, 182, 134, 0.6);
+    background: rgba(28, 16, 8, 0.15);
+    color: var(--contact-caramel);
+    font-size: 1.3vw;
+    font-weight: 600;
+    font-style: italic;
+}
+
+.contact-page .contact-success p {
+    margin: 0;
+    opacity: 0.7;
+}
+
+.contact-page [hidden] {
+    display: none !important;
+}
+
+/* Ending */
+
+.contact-page .contact-ending {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    width: 100%;
+    height: 31.5vw;
+    background: var(--contact-caramel);
+    overflow: hidden;
+}
+
+.contact-page .contact-ending h2 {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-heading, Impact, sans-serif);
+    font-size: 14.8vw;
+    line-height: 0.8;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+    color: var(--contact-blue);
+}
+
+/* 10 – Impressum */
+
+.impressum-page {
+    background: var(--brown);
+    color: var(--caramel);
+    min-height: 100vh;
+}
+
+.impressum-page header {
+    background: transparent;
+    padding: 4vw 5vw 0;
+}
+
+.impressum-page .impressum-back {
+    font-size: 1.5vw;
+    color: inherit;
+}
+
+.impressum-page .legal {
+    width: 100%;
+    max-width: none;
+    padding: 3vw 5vw 5vw;
+}
+
+.impressum-page .legal h1 {
+    font-size: 8vw;
+    letter-spacing: 0;
+    margin-bottom: 3vw;
+}
+
+.impressum-page .legal p,
+.impressum-page .legal address {
+    font-size: 2vw;
+    line-height: 1.2;
+    font-style: normal;
+    margin-bottom: 2.5vw;
+}
+
+.impressum-page .legal h2 {
+    font-family: var(--font-body);
+    font-size: 2vw;
+    font-weight: 400;
+    margin: 2.5vw 0;
+}
+
+.impressum-page footer {
+    display: none;
+}
+
+.end h2,
+.recipe-page .recipe-ending h2,
+.about-page .about-end h2,
+.contact-page .contact-ending h2 {
+    transform: translate(1.5vw, 1vw);
+}
+
+/* 11 – Light Mode */
+
+html[data-theme="light"] body.recipe-page {
+    --recipe-dark: #e5b686;
+    --recipe-brown: #d4a678;
+    --recipe-caramel: #1c1008;
+}
+
+html[data-theme="light"] .recipe-page .ingredient-copy {
+    border-color: rgba(28, 16, 8, 0.35);
+}
+
+html[data-theme="light"] .cocktail-blog .files-footer,
+html[data-theme="light"] .cocktail-blog .files-footer button {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .outline {
+    background: transparent;
+    color: var(--lm-beige);
+    border: 1px solid var(--lm-beige);
+}
+
+html[data-theme="light"] .outline:hover {
+    background: var(--lm-beige);
+    color: var(--lm-dark);
+    border-color: var(--lm-beige);
+}
+
+html[data-theme="light"] .impressum-page {
+    background: var(--lm-navigation);
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .impressum-page .legal {
+    background: transparent;
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] header {
+    background: var(--lm-navigation);
+    color: var(--lm-beige);
+    padding-bottom: 0;
+}
+
+html[data-theme="light"] nav a {
+    background: transparent;
+    color: var(--lm-beige);
+    border-color: var(--lm-beige);
+}
+
+html[data-theme="light"] nav a.active,
+html[data-theme="light"] nav a:hover {
+    background: var(--lm-beige);
+    color: var(--lm-dark);
+}
+
+html[data-theme="light"] .chapter-label {
+    background: var(--lm-navigation);
+    color: var(--lm-beige);
+    margin: 1.2vw -3.5vw 0;
+    padding: 0.3vw 3.5vw;
+    box-shadow: none;
+    clip-path: none;
+}
+
+html[data-theme="light"] .hero h1,
+html[data-theme="light"] .hero .hero-title,
+html[data-theme="light"] .hero h1.sr {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .intro {
+    background: var(--lm-intro);
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .intro h2 {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .intro p {
+    color: var(--lm-dark);
+}
+
+html[data-theme="light"] .split {
+    background: var(--lm-navigation);
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .split .copy > small {
+    color: var(--lm-dark);
+}
+
+html[data-theme="light"] .trinity {
+    background: var(--lm-trinity);
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .trinity small {
+    color: var(--lm-dark);
+}
+
+html[data-theme="light"] .flavours {
+    background: #0b0502;
+    color: var(--lm-intro);
+}
+
+html[data-theme="light"] .split.reverse:not(.black) {
+    background: var(--lm-technique);
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .tech > div:not(:last-child) {
+    border-color: var(--lm-beige);
+}
+
+html[data-theme="light"] .split.other {
+    background: var(--lm-other);
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .split.black {
+    background: #000000;
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .split.black .copy > small {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .end {
+    background: var(--lm-beige);
+    color: var(--lm-dark);
+}
+
+html[data-theme="light"] footer {
+    background: var(--lm-dark);
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .recipe-page {
+    background: var(--lm-trinity);
+    --recipe-caramel: var(--lm-beige);
+}
+
+html[data-theme="light"] .recipe-page .recipe-hero-title {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .recipe-page .recipe-back {
+    color: var(--lm-dark);
+}
+
+html[data-theme="light"] .recipe-page .recipe-ingredients {
+    background: var(--lm-navigation);
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .recipe-page .ingredients-heading {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .recipe-page .ingredients-heading h2,
+html[data-theme="light"] .recipe-page .ingredients-heading p {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .recipe-page .ingredients-heading small {
+    color: var(--lm-dark);
+}
+
+html[data-theme="light"] .recipe-page .ingredient {
+    color: var(--lm-beige);
+    border-color: rgba(188, 171, 160, 0.4);
+}
+
+html[data-theme="light"] .recipe-page .ingredient h3,
+html[data-theme="light"] .recipe-page .ingredient-copy,
+html[data-theme="light"] .recipe-page .ingredient-amount {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .recipe-page .recipe-method {
+    background: linear-gradient(
+            to bottom,
+            #33434d 0 15%,
+            #2e3e48 15% 28%,
+            #293943 28% 40%,
+            #24343e 40% 53%,
+            #1f2f39 53% 65%,
+            #1a2a34 65% 78%,
+            #15252f 78% 100%
+    );
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .recipe-page .recipe-step h2,
+html[data-theme="light"] .recipe-page .recipe-step p {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .recipe-page .recipe-step hr {
+    background: rgba(188, 171, 160, 0.4);
+    border-color: rgba(188, 171, 160, 0.4);
+}
+
+html[data-theme="light"] .recipe-page .recipe-final,
+html[data-theme="light"] .recipe-page .recipe-final-copy {
+    background: var(--lm-technique);
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .recipe-page .recipe-final-copy h2,
+html[data-theme="light"] .recipe-page .recipe-final-copy p {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .recipe-page .recipe-ending {
+    background: var(--lm-beige);
+}
+
+html[data-theme="light"] .recipe-page .recipe-ending h2 {
+    color: var(--lm-dark);
+}
+
+html[data-theme="light"] body.cocktail-blog {
+    --blog-dark: var(--lm-navigation);
+    --blog-caramel: var(--lm-beige);
+    --blog-blue: var(--lm-dark);
+}
+
+html[data-theme="light"] .files-footer,
+html[data-theme="light"] .files-footer a,
+html[data-theme="light"] .files-footer button {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] #files-receipt {
+    background: var(--lm-beige);
+    color: var(--lm-dark);
+}
+
+html[data-theme="light"] .about-page .about-hero h1 {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .about-bio {
+    background: var(--lm-technique);
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .about-page .about-bio {
+    background: #4e5559;
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .about-page .creators-choice {
+    background: #626466;
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .about-page .outline {
+    color: var(--lm-beige);
+    border-color: var(--lm-beige);
+}
+
+html[data-theme="light"] .about-page .outline:hover {
+    background: var(--lm-beige);
+    color: var(--lm-dark);
+}
+
+html[data-theme="light"] .about-end {
+    background: var(--lm-beige);
+    color: var(--lm-dark);
+}
+
+html[data-theme="light"] .about-page footer {
+    background: var(--lm-dark);
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .about-page footer a,
+html[data-theme="light"] .about-page footer button {
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .contact-page {
+    --contact-caramel: var(--lm-beige);
+    --contact-dark: var(--lm-dark);
+    --contact-blue: var(--lm-dark);
+    background-color: var(--lm-navigation);
+}
+
+html[data-theme="light"] .contact-page .contact-form input,
+html[data-theme="light"] .contact-page .contact-form textarea {
+    border-color: rgba(188, 171, 160, 0.6);
+}
+
+html[data-theme="light"] .contact-page .contact-success {
+    border-color: rgba(188, 171, 160, 0.6);
+}
+
+html[data-theme="light"] .contact-page footer {
+    background: var(--lm-dark);
+    color: var(--lm-beige);
+}
+
+html[data-theme="light"] .contact-page footer a,
+html[data-theme="light"] .contact-page footer button {
+    color: var(--lm-beige);
+}
+
+/* 12 – Mobile Version (bis 600 px) */
+
+@media (max-width: 600px) {
+
+    /* Navigation */
+
+    header {
+        padding: 12px 10px 6px;
+    }
+
+    nav {
+        gap: 3vw;
+    }
+
+    nav a {
+        width: 17vw;
+        padding: 6px 2px;
+        font-size: 8px;
+    }
+
+    .mobile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .chapter-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        margin-top: 12px;
+    }
+
+    .mobile-back {
+        display: block;
+        font-size: inherit;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .mobile-logo {
+        font-family: var(--font-heading);
+        font-size: 24px;
+    }
+
+    .menu-toggle {
+        background: none;
+        border: none;
+        font-size: 30px;
+    }
+
+    header nav {
+        display: none;
+    }
+
+    html[data-theme="light"] .chapter-label {
+        background: var(--lm-navigation);
+        color: var(--lm-beige);
+    }
+
+    header nav.open {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px 0;
+    }
+
+    header nav.open a {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .recipe-page .recipe-back,
+    .cocktail-blog .files-back,
+    .about-page .about-back,
+    .contact-page .contact-back {
+        display: none;
+    }
+
+    /* Home und gemeinsame Elemente */
+
+    .hero {
+        background-color: var(--brown);
+        height: 160vw;
+    }
+
+    .hero h1,
+    .hero .hero-title,
+    .hero h1.sr {
+        left: auto;
+        right: 85%;
+        top: auto;
+        bottom: 2vw;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        white-space: nowrap;
+        font-size: 13vw;
+        line-height: 0.9;
+    }
+
+    .hero h1 br {
+        display: none;
+    }
+
+    .hero img {
+        left: 18%;
+        width: 82%;
+    }
+
+    .hero .about-arrow {
+        display: none;
+    }
+
+    .intro {
+        min-height: auto;
+        padding: 6vw;
+    }
+
+    .intro h2 {
+        font-size: 20vw;
+    }
+
+    .intro p {
+        font-size: 3.5vw;
+        margin-top: 3vw;
+        margin-bottom: 5vw;
+    }
+
+    .intro .outline {
+        margin-top: 0;
+    }
+
+    .outline {
+        width: 100%;
+        padding: 3vw 4vw;
+        font-size: 3vw;
+        background-color: var(--caramel);
+        color: var(--brown);
+        border: none;
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .split .copy {
+        padding: 6vw;
+    }
+
+    .split h2 {
+        font-size: 14vw;
+        line-height: 0.95;
+        margin-bottom: 5vw;
+    }
+
+    .split p {
+        font-size: 3.5vw;
+        max-width: 100%;
+        margin-bottom: 5vw;
+    }
+
+    .split > img {
+        height: 100vw;
+        min-height: 0;
+    }
+
+    .split.reverse > img {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .split.reverse .copy {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .trinity {
+        padding: 6vw;
+    }
+
+    .trinity h2 {
+        font-size: 14vw;
+        line-height: 0.95;
+        margin-bottom: 5vw;
+    }
+
+    .trinity p {
+        width: 100%;
+        font-size: 3.5vw;
+    }
+
+    .flavours {
+        grid-template-columns: 1fr;
+    }
+
+    .flavours img {
+        height: 80vw;
+    }
+
+    .flavours h3 {
+        flex-wrap: wrap;
+        gap: 3px;
+        position: static;
+        display: block;
+        padding: 4vw 6vw;
+        font-size: 10vw;
+    }
+
+    .flavours h3 small {
+        display: block;
+        font-size: 3.5vw;
+        margin-top: 2vw;
+    }
+
+    .tech {
+        grid-template-columns: 1fr;
+        gap: 5vw;
+    }
+
+    .tech > div {
+        padding-right: 0;
+        font-size: 3.5vw;
+    }
+
+    .tech > div:not(:last-child) {
+        border-right: none;
+    }
+
+    .tech h3 {
+        font-size: 7vw;
+        margin-bottom: 2vw;
+    }
+
+    .split.other > img,
+    .split.black > img {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .split.other .copy,
+    .split.black .copy {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .split.other .outline {
+        margin-bottom: 0;
+    }
+
+    .split.black h2 {
+        margin-bottom: 5vw;
+    }
+
+    .end {
+        height: auto;
+        padding: 10vw 6vw 4vw;
+        justify-content: flex-start;
+    }
+
+    .end h2 {
+        width: 100%;
+        font-size: 12vw;
+        line-height: 1;
+        text-align: left;
+        transform: none;
+        margin: 0;
+    }
+
+    footer {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 4vw;
+        background-color: var(--caramel);
+        color: var(--blue);
+        padding: 4vw 6vw 6vw;
+        font-size: 3vw;
+    }
+
+    html[data-theme="light"] .hero {
+        background-color: var(--lm-navigation);
+    }
+
+    html[data-theme="light"] .outline,
+    html[data-theme="light"] .outline:hover {
+        background-color: var(--lm-beige);
+        color: var(--lm-dark);
+        border: none;
+    }
+
+    html[data-theme="light"] .end {
+        background-color: var(--lm-beige);
+        color: var(--lm-navigation);
+    }
+
+    html[data-theme="light"] footer {
+        background-color: var(--lm-beige);
+        color: var(--lm-navigation);
+    }
+
+    /* Recipe */
+
+    .recipe-page .recipe-hero-title {
+        font-size: 15vw;
+    }
+
+    .recipe-page .recipe-ingredients {
+        padding: 24px 6vw 32px;
+    }
+
+    .recipe-page .recipe-back {
+        font-size: 11px;
+        margin-bottom: 20px;
+    }
+
+    .recipe-page .ingredient h3 {
+        min-height: 55px;
+        padding: 0;
+        margin-bottom: 12px;
+        font-size: 25px;
+    }
+
+    .recipe-page .ingredient-copy {
+        min-height: 0;
+        padding: 10px 10px 10px 0;
+    }
+
+    .recipe-page .ingredient-copy p {
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .recipe-page .ingredient:nth-child(2n) .ingredient-copy {
+        border-right: none;
+    }
+
+    .recipe-page .recipe-step hr {
+        margin-top: 20px;
+    }
+
+    .recipe-page .recipe-hero {
+        height: auto;
+        padding: 6vw;
+    }
+
+    .recipe-page .recipe-hero img {
+        position: static;
+        width: 100%;
+        height: 76vw;
+        object-fit: cover;
+    }
+
+    .recipe-page .recipe-hero .recipe-hero-title {
+        position: static;
+        writing-mode: horizontal-tb;
+        transform: none;
+        white-space: normal;
+        font-size: 17vw;
+        letter-spacing: 0;
+        line-height: 1.4;
+        margin-top: 4vw;
+    }
+
+    .recipe-page .recipe-hero .about-arrow {
+        display: none;
+    }
+
+    html[data-theme="light"] .recipe-page .recipe-hero {
+        background-color: var(--lm-navigation);
+    }
+
+    .recipe-page .ingredients-heading {
+        margin: 0 0 4vw;
+    }
+
+    .recipe-page .ingredients-heading h2 {
+        font-size: 12vw;
+    }
+
+    .recipe-page .ingredients-heading p {
+        max-width: 100%;
+        font-size: 3.5vw;
+        margin: 3vw 0;
+    }
+
+    .recipe-page .ingredients-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 15px;
+        display: none;
+    }
+
+    .mobile-receipt {
+        display: block;
+        background: var(--caramel);
+        color: var(--brown);
+        padding: 5vw;
+        font-size: 3.2vw;
+    }
+
+    .mobile-receipt h3 {
+        font-family: var(--font-body);
+        font-size: 4.5vw;
+        margin-bottom: 3vw;
+    }
+
+    .mobile-receipt hr {
+        border: none;
+        border-top: 1px solid currentColor;
+        opacity: 0.4;
+        margin: 4vw 0;
+    }
+
+    .receipt-ingredients {
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        gap: 2vw;
+    }
+
+    .mobile-receipt small {
+        display: block;
+        margin-top: 3vw;
+        font-size: 2.8vw;
+    }
+
+    html[data-theme="light"] .recipe-page .recipe-ingredients {
+        background: var(--lm-intro);
+    }
+
+    html[data-theme="light"] .mobile-receipt {
+        background: var(--lm-beige);
+        color: var(--lm-navigation);
+    }
+
+    .recipe-page .recipe-method {
+        padding: 0;
+        background: none;
+    }
+
+    .recipe-page .recipe-step,
+    .recipe-page .recipe-step:last-child {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 10vw 6vw 8vw;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .recipe-page .recipe-step h2 {
+        font-size: 12vw;
+        margin-bottom: 5vw;
+    }
+
+    .recipe-page .recipe-step p {
+        font-size: 3.5vw;
+        text-align: left;
+    }
+
+    .recipe-page .recipe-step img,
+    .recipe-page .recipe-step hr {
+        display: none;
+    }
+
+    .recipe-page .recipe-step:nth-child(odd) {
+        background: var(--brown);
+    }
+
+    .recipe-page .recipe-step:nth-child(even) {
+        background: var(--brown-medium);
+    }
+
+    html[data-theme="light"] .recipe-page .recipe-step:nth-child(odd) {
+        background: var(--lm-navigation);
+    }
+
+    html[data-theme="light"] .recipe-page .recipe-step:nth-child(even) {
+        background: var(--lm-intro);
+    }
+
+    .recipe-page .recipe-final {
+        grid-template-columns: 1fr;
+        padding: 6vw;
+        gap: 5vw;
+        background: var(--brown);
+    }
+
+    .recipe-page .recipe-final img {
+        grid-column: 1;
+        grid-row: 1;
+        width: 100%;
+        height: 85vw;
+    }
+
+    .recipe-page .recipe-final-copy {
+        grid-column: 1;
+        grid-row: 2;
+        display: block;
+        padding: 0;
+        background: transparent;
+    }
+
+    .recipe-page .recipe-final-copy h2 {
+        font-size: 12vw;
+        line-height: 1.3;
+        margin-bottom: 4vw;
+    }
+
+    .recipe-page .recipe-final-copy p {
+        max-width: 100%;
+        font-size: 3.5vw;
+    }
+
+    html[data-theme="light"] .recipe-page .recipe-final {
+        background: var(--lm-navigation);
+    }
+
+    html[data-theme="light"] .recipe-page .recipe-final-copy {
+        background: transparent;
+    }
+
+    .recipe-page .recipe-ending {
+        height: auto;
+        padding: 10vw 6vw 4vw;
+        justify-content: flex-start;
+    }
+
+    .recipe-page .recipe-ending h2 {
+        width: 100%;
+        font-size: 12vw;
+        line-height: 1;
+        text-align: left;
+        transform: none;
+        margin: 0;
+    }
+
+    html[data-theme="light"] .recipe-page .recipe-ending {
+        background: var(--lm-beige);
+    }
+
+    html[data-theme="light"] .recipe-page .recipe-ending h2 {
+        color: var(--lm-navigation);
+    }
+
+    /* Blog */
+
+    .cocktail-blog .blog-header {
+        padding: 12px 4vw 0;
+    }
+
+    .cocktail-blog .blog-navigation {
+        width: 100%;
+        gap: 5px;
+    }
+
+    .cocktail-blog .blog-navigation a {
+        flex: 1;
+        width: auto;
+        min-height: 30px;
+        padding: 8px 2px;
+        font-size: 9px;
+    }
+
+    .cocktail-blog .blog-chapter {
+        margin-top: 12px;
+        font-size: 9px;
+    }
+
+    .cocktail-blog .files-main {
+        padding: 6vw;
+    }
+
+    html[data-theme="light"] .cocktail-blog .files-main {
+        background: var(--lm-navigation);
+    }
+
+    .cocktail-blog .files-title {
+        font-size: 15vw;
+        line-height: 1.4;
+        letter-spacing: 0;
+    }
+
+    .cocktail-blog .files-intro {
+        font-size: 4vw;
+        line-height: 1.3;
+        margin: 6vw 0 10vw;
+    }
+
+    .cocktail-blog .files-back {
+        font-size: 3vw;
+        margin-bottom: 10vw;
+    }
+
+    .cocktail-blog .files-grid {
+        grid-template-columns: 1fr;
+        gap: 16vw;
+    }
+
+    .cocktail-blog .files-card img {
+        width: 100%;
+        height: 76vw;
+        object-fit: cover;
+    }
+
+    .cocktail-blog .files-card h2 {
+        font-size: 11vw;
+        line-height: 1.3;
+        letter-spacing: 0;
+        margin: 3vw 0 4vw;
+    }
+
+    .cocktail-blog .files-label {
+        font-size: 3vw;
+        margin: 3vw 0 2vw;
+    }
+
+    .cocktail-blog .files-button {
+        min-height: 38px;
+        width: 100%;
+        padding: 3vw 4vw;
+        font-size: 3.5vw;
+        background: var(--caramel);
+        color: var(--brown);
+        border: none;
+    }
+
+    html[data-theme="light"] .cocktail-blog .files-button {
+        background: var(--lm-beige);
+        color: var(--lm-navigation);
+    }
+
+    .cocktail-blog #files-receipt {
+        width: 88vw;
+        padding: 5vw;
+        font-size: 3.5vw;
+    }
+
+    .cocktail-blog .ticket-back {
+        font-size: 3.5vw;
+    }
+
+    .cocktail-blog .ticket-content {
+        margin-top: 8vw;
+    }
+
+    .cocktail-blog .ticket-title {
+        font-size: 9vw;
+    }
+
+    .mobile-blog-end {
+        display: flex;
+    }
+
+    .cocktail-blog .files-footer {
+        display: flex;
+        justify-content: flex-start;
+        gap: 4vw;
+        padding: 4vw 6vw 6vw;
+        font-size: 3vw;
+        background: var(--caramel);
+        color: var(--blue);
+    }
+
+    html[data-theme="light"] .cocktail-blog .files-footer {
+        background: var(--lm-beige);
+        color: var(--lm-navigation);
+    }
+
+    .cocktail-blog .files-footer button {
+        display: inline-block;
+        color: inherit;
+        background: none;
+        border: none;
+        font-size: inherit;
+        margin: 0;
+        padding: 0;
+    }
+
+    html[data-theme="light"] .cocktail-blog .files-footer a,
+    html[data-theme="light"] .cocktail-blog .files-footer button {
+        color: var(--lm-navigation);
+    }
+
+    /* About Me */
+
+    .about-page .bio-grid {
+        gap: 4vw;
+        grid-template-columns: 60% 1fr;
+    }
+
+    .about-page .bio-text {
+        font-size: 10px;
+        text-align: left;
+    }
+
+    .about-page .bio-text p {
+        margin-bottom: 12px;
+    }
+
+    .about-page .bio-links .outline {
+        width: 100%;
+        padding: 8px 12px;
+        font-size: 8px;
+    }
+
+    .about-page .creator-image .outline span,
+    .about-page .bio-links .outline span {
+        right: 5px;
+    }
+
+    .about-page .about-hero {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        padding: 6vw;
+    }
+
+    .about-page .about-hero h1 {
+        top: 5.5vw;
+        position: static;
+        order: -1;
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 13vw;
+        line-height: 1.2;
+        margin-bottom: 6vw;
+    }
+
+    .about-page .about-hero img {
+        position: static;
+        width: 100%;
+        height: 115vw;
+        object-fit: cover;
+    }
+
+    .about-page .about-arrow {
+        display: none;
+    }
+
+    html[data-theme="light"] .about-page .about-hero {
+        background: var(--lm-navigation);
+    }
+
+    .about-page .about-bio {
+        display: flex;
+        flex-direction: column;
+        padding: 8vw 6vw;
+        gap: 4vw;
+    }
+
+    .about-page .about-bio p {
+        font-size: 3.5vw;
+        line-height: 1.4;
+        max-width: 100%;
+    }
+
+    .about-page .about-bio .outline {
+        width: 100%;
+        margin: 0;
+    }
+
+    html[data-theme="light"] .about-page .about-bio {
+        background: var(--lm-intro);
+    }
+
+    html[data-theme="light"] .about-page .about-bio .outline {
+        background: var(--lm-beige);
+        color: var(--lm-navigation);
+        border: none;
+    }
+
+    .about-page .creators-choice {
+        padding: 8vw 6vw;
+    }
+
+    .about-page .creators-heading {
+        padding: 0;
+        margin-bottom: 6vw;
+    }
+
+    .about-page .creators-heading h2 {
+        font-size: 13vw;
+        line-height: 1.3;
+    }
+
+    .about-page .creators-grid {
+        grid-template-columns: 1fr;
+        gap: 5vw;
+    }
+
+    .about-page .creator-cocktail {
+        grid-template-rows: minmax(80px, auto) 43vw;
+        display: flex;
+        flex-direction: column;
+        gap: 3vw;
+    }
+
+    .about-page .creator-image {
+        display: contents;
+    }
+
+    .about-page .creator-image img {
+        order: -1;
+        width: 100%;
+        height: 77vw;
+        object-fit: cover;
+    }
+
+    .about-page .creator-info {
+        padding: 0;
+    }
+
+    .about-page .creator-info h3 {
+        font-size: 9vw;
+        line-height: 1.4;
+    }
+
+    .about-page .creator-info p {
+        font-size: 3.5vw;
+        margin-top: 3vw;
+    }
+
+    .about-page .creator-image .outline {
+        width: 100%;
+        padding: 3vw 4vw;
+        font-size: 3vw;
+        justify-content: flex-start;
+        margin: 0;
+    }
+
+    html[data-theme="light"] .about-page .creators-choice {
+        background: var(--lm-navigation);
+        color: var(--lm-beige);
+    }
+
+    html[data-theme="light"] .about-page .creator-image .outline {
+        background: var(--lm-beige);
+        color: var(--lm-navigation);
+        border: none;
+    }
+
+    .about-page .about-end {
+        height: auto;
+        padding: 10vw 6vw 4vw;
+        justify-content: flex-start;
+    }
+
+    .about-page .about-end h2 {
+        font-size: 12vw;
+        line-height: 1;
+        text-align: left;
+        transform: none;
+        margin: 0;
+    }
+
+    html[data-theme="light"] .about-page .about-end,
+    html[data-theme="light"] .about-page footer {
+        background: var(--lm-beige);
+        color: var(--lm-navigation);
+    }
+
+    html[data-theme="light"] .about-page footer a,
+    html[data-theme="light"] .about-page footer button {
+        color: var(--lm-navigation);
+    }
+
+    /* Contact */
+
+    .contact-page .contact-back {
+        font-size: 2.5vw;
+        top: 5%;
+    }
+
+    .contact-page .contact-hero {
+        background-position: 65% center;
+        height: auto;
+        padding: 8vw 6vw;
+        background-image: none;
+        background-color: var(--brown-medium);
+    }
+
+    .contact-page .contact-hero::before {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 65vw;
+        background-image: url("images/bgcont.png");
+        background-size: cover;
+        background-position: right center;
+        margin-bottom: 6vw;
+    }
+
+    .contact-page .contact-content {
+        top: 14%;
+        left: 8%;
+        position: static;
+        width: 100%;
+    }
+
+    .contact-page .contact-content h1 {
+        font-size: 15vw;
+        line-height: 1.5;
+        letter-spacing: 0;
+    }
+
+    .contact-page .contact-intro {
+        width: 100%;
+        font-size: 3.5vw;
+        line-height: 1.3;
+        margin: 5vw 0;
+    }
+
+    html[data-theme="light"] .contact-page .contact-hero {
+        background-color: var(--lm-intro);
+    }
+
+    .contact-page .contact-form {
+        gap: 4vw;
+    }
+
+    .contact-page .contact-name-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4vw;
+    }
+
+    .contact-page .contact-form input {
+        width: 100%;
+        height: 13vw;
+        padding: 3vw 4vw;
+        font-size: 3.5vw;
+    }
+
+    .contact-page .contact-form textarea {
+        width: 100%;
+        height: 44vw;
+        padding: 4vw;
+        font-size: 3.5vw;
+    }
+
+    .contact-page .contact-form textarea:placeholder-shown {
+        padding-top: 4vw;
+    }
+
+    .contact-page .contact-submit {
+        width: 100%;
+        height: 11vw;
+        padding: 3vw 4vw;
+        font-size: 3.5vw;
+        text-align: left;
+        background: var(--caramel);
+        color: var(--brown);
+        border: none;
+    }
+
+    html[data-theme="light"] .contact-page .contact-form input,
+    html[data-theme="light"] .contact-page .contact-form textarea {
+        background: var(--lm-navigation);
+        color: var(--lm-beige);
+        border-color: var(--lm-beige);
+    }
+
+    html[data-theme="light"] .contact-page .contact-submit {
+        background: var(--lm-beige);
+        color: var(--lm-navigation);
+    }
+
+    .contact-page .contact-success {
+        width: 100%;
+        height: 70vw;
+        padding: 6vw;
+        font-size: 4vw;
+        line-height: 1.4;
+        text-align: center;
+    }
+
+    html[data-theme="light"] .contact-page .contact-success {
+        background: var(--lm-navigation);
+        color: var(--lm-beige);
+        border-color: var(--lm-beige);
+    }
+
+    .contact-page .end {
+        height: auto;
+        padding: 10vw 6vw 4vw;
+        justify-content: flex-start;
+    }
+
+    .contact-page .end h2 {
+        font-size: 12vw;
+        line-height: 1;
+        text-align: left;
+        transform: none;
+        margin: 0;
+    }
+
+    .contact-page .contact-ending {
+        height: auto;
+        padding: 10vw 6vw 4vw;
+        justify-content: flex-start;
+    }
+
+    .contact-page .contact-ending h2 {
+        font-size: 12vw;
+        line-height: 1;
+        letter-spacing: 0;
+        white-space: normal;
+        text-align: left;
+        transform: none;
+        margin: 0;
+    }
+
+    html[data-theme="light"] .contact-page .contact-ending,
+    html[data-theme="light"] .contact-page footer {
+        background: var(--lm-beige);
+        color: var(--lm-navigation);
+    }
+
+    html[data-theme="light"] .contact-page .contact-ending h2,
+    html[data-theme="light"] .contact-page footer a,
+    html[data-theme="light"] .contact-page footer button {
+        color: var(--lm-navigation);
+    }
+
+    /* Impressum */
+
+    .impressum-page {
+        background: var(--brown);
+        color: var(--caramel);
+        min-height: 100vh;
+    }
+
+    .impressum-page header {
+        padding: 6vw 7vw 0;
+        background: transparent;
+    }
+
+    .impressum-page .impressum-back {
+        font-size: 3.5vw;
+        color: inherit;
+    }
+
+    .impressum-page .legal {
+        width: 100%;
+        max-width: none;
+        padding: 6vw 7vw;
+    }
+
+    .impressum-page .legal h1 {
+        font-size: 12vw;
+        letter-spacing: 0;
+        margin-bottom: 6vw;
+    }
+
+    .impressum-page .legal p,
+    .impressum-page .legal address {
+        font-style: normal;
+        font-size: 4.5vw;
+        line-height: 1.2;
+        margin-bottom: 4vw;
+    }
+
+    .impressum-page .legal h2 {
+        font-family: var(--font-body) sans-serif;
+        font-size: 4vw;
+        font-weight: 400;
+        margin: 4vw 0;
+    }
+
+    .impressum-page footer {
+        display: none;
+    }
+
+    html[data-theme="light"] .impressum-page {
+        background: var(--lm-navigation);
+        color: var(--lm-beige);
+    }
+
+    html[data-theme="light"] .impressum-page .legal {
+        background: transparent;
+        color: var(--lm-beige);
+    }
+}
+
+/* 13 – Barrierefreiheit */
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

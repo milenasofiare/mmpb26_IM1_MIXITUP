@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MIX IT UP. | 03 / BLOG</title>
+
+    <script src="theme-start.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="cocktail-blog">
+
+<!--
+01 – Navigation
+---------------------------------------
+-->
+
+<header>
+    <div class="mobile-header">
+        <a href="index.html" class="mobile-logo">MIX IT UP.</a>
+
+        <button class="menu-toggle"
+                type="button"
+                aria-label="Navigation menu"
+                aria-expanded="false"
+                aria-controls="main-navigation">☰</button>
+    </div>
+
+    <nav id="main-navigation">
+        <a href="index.html">HOME</a>
+        <a href="recipe.html">RECIPE</a>
+        <a href="blog.html" class="active" aria-current="page">BLOG</a>
+        <a href="about.html">ABOUT ME</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+
+    <div class="chapter-label">
+        <span>03 / THE BLOG</span>
+        <a href="index.html" class="mobile-back" data-back>← BACK</a>
+    </div>
+</header>
+
+
+<main class="files-main">
+
+    <!--
+    02 – Introduction
+    ---------------------------------------
+    -->
+
+    <a href="index.html" class="files-back" data-back>← BACK</a>
+
+    <h1 class="files-title">THE COCKTAIL FILES.</h1>
+
+    <p class="files-intro">
+        Classic inspiration. Unexpected twists. Explore the collection.
+    </p>
+
+
+    <!--
+    03 – Cocktail Collection
+    ---------------------------------------
+    -->
+
+    <div class="files-grid">
+
+        <!-- Pornstar Martini Sour -->
+
+        <article class="files-card" id="pornstar-martini">
+
+            <img src="images/home-hero.jpg" alt="Pornstar Martini Sour">
+
+            <p class="files-label">01 / TROPICAL &amp; BRIGHT</p>
+
+            <h2>PORNSTAR MARTINI SOUR.</h2>
+
+            <button class="files-button"
+                    type="button"
+                    onclick="showReceipt('001')">
+                SEE THE RECIPE <span aria-hidden="true">+</span>
+            </button>
+
+        </article>
+
+
+        <!-- White Russian -->
+
+        <article class="files-card" id="white-russian">
+
+            <img src="images/white-russian.jpg" alt="White Russian">
+
+            <p class="files-label">02 / CREAMY &amp; INDULGENT</p>
+
+            <h2>WHITE RUSSIAN.</h2>
+
+            <button class="files-button"
+                    type="button"
+                    onclick="showReceipt('002')">
+                SEE THE RECIPE <span aria-hidden="true">+</span>
+            </button>
+
+        </article>
+
+
+        <!-- Pineapple Whiskey Sour -->
+
+        <article class="files-card" id="pineapple">
+
+            <img src="images/pineapple-sour.jpg" alt="Pineapple Whiskey Sour">
+
+            <p class="files-label">03 / TANGY &amp; SMOOTH</p>
+
+            <h2>PINEAPPLE WHISKEY SOUR.</h2>
+
+            <button class="files-button"
+                    type="button"
+                    onclick="showReceipt('003')">
+                SEE THE RECIPE <span aria-hidden="true">+</span>
+            </button>
+
+        </article>
+
+
+        <!-- Dark & Stormy -->
+
+        <article class="files-card" id="dark-stormy">
+
+            <img src="images/dark-stormy.jpg" alt="Dark and Stormy">
+
+            <p class="files-label">04 / SPICY &amp; REFRESHING</p>
+
+            <h2>DARK &amp; STORMY.</h2>
+
+            <button class="files-button"
+                    type="button"
+                    onclick="showReceipt('004')">
+                SEE THE RECIPE <span aria-hidden="true">+</span>
+            </button>
+
+        </article>
+
+    </div>
+
+</main>
+
+
+<!--
+04 – Ending
+---------------------------------------
+-->
+
+<section class="end mobile-blog-end">
+    <h2>YOU SERVED IT.</h2>
+</section>
+
+
+<!--
+05 – Footer
+---------------------------------------
+-->
+
+<footer class="files-footer">
+    <a href="impressum.html">Impressum.</a>
+    <a href="index.html">MIX IT UP.</a>
+    <button id="theme" type="button">Light mode.</button>
+</footer>
+
+
+<!--
+06 – Recipe Receipt
+---------------------------------------
+-->
+
+<dialog id="files-receipt" aria-labelledby="files-receipt-title">
+
+    <button class="ticket-back"
+            type="button"
+            onclick="closeReceipt()">
+        ← BACK
+    </button>
+
+    <div class="ticket-content">
+
+        <h2 class="ticket-title" id="files-receipt-title">MIX IT UP.</h2>
+
+        <p class="ticket-order" id="ticket-order"></p>
+
+        <hr>
+
+        <h3>INGREDIENTS</h3>
+        <div id="ticket-ingredients"></div>
+
+        <hr>
+
+        <h3>THE METHOD</h3>
+        <div id="ticket-method"></div>
+
+        <hr>
+
+        <h2 class="ticket-serve">SERVE IT.</h2>
+
+        <div class="ticket-barcode" aria-hidden="true"></div>
+
+    </div>
+
+</dialog>
+
+
+<!--
+07 – JavaScript
+---------------------------------------
+-->
+
+<script src="script.js"></script>
+<script src="blog.js"></script>
+
+</body>
+
+</html>

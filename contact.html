@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MIX IT UP. | 05 / CONTACT</title>
+
+    <script src="theme-start.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="contact-page">
+
+<!--
+01 – Navigation
+---------------------------------------
+-->
+
+<header>
+    <div class="mobile-header">
+        <a href="index.html" class="mobile-logo">MIX IT UP.</a>
+
+        <button class="menu-toggle"
+                type="button"
+                aria-label="Navigation menu"
+                aria-expanded="false"
+                aria-controls="main-navigation">☰</button>
+    </div>
+
+    <nav id="main-navigation">
+        <a href="index.html">HOME</a>
+        <a href="recipe.html">RECIPE</a>
+        <a href="blog.html">BLOG</a>
+        <a href="about.html">ABOUT ME</a>
+        <a href="contact.html" class="active" aria-current="page">CONTACT</a>
+    </nav>
+
+    <div class="chapter-label">
+        <span>05 / CONTACT</span>
+        <a href="index.html" class="mobile-back" data-back>← BACK</a>
+    </div>
+</header>
+
+
+<main>
+
+    <!--
+    02 – Hero & Introduction
+    ---------------------------------------
+    -->
+
+    <section class="contact-hero">
+
+        <a href="index.html" class="contact-back" data-back>← BACK</a>
+
+        <div class="contact-content">
+
+            <h1>LET’S<br>MIX IDEAS.</h1>
+
+            <p class="contact-intro">
+                Questions, feedback or cocktail ideas you want to see on our blog?<br>
+                Spill it.
+            </p>
+
+
+            <!--
+            03 – Contact Form
+            ---------------------------------------
+            -->
+
+            <form id="contact-form" class="contact-form">
+
+                <div class="contact-name-row">
+
+                    <input type="text"
+                           name="firstname"
+                           placeholder="FIRST NAME *"
+                           aria-label="First name"
+                           autocomplete="given-name"
+                           required>
+
+                    <input type="text"
+                           name="lastname"
+                           placeholder="LAST NAME *"
+                           aria-label="Last name"
+                           autocomplete="family-name"
+                           required>
+
+                </div>
+
+                <input type="email"
+                       name="email"
+                       placeholder="E-MAIL"
+                       aria-label="Email"
+                       autocomplete="email">
+
+                <textarea name="message"
+                          placeholder="DEAR LOCAL BARTENDER..."
+                          aria-label="Message"
+                          required></textarea>
+
+                <button type="submit" class="contact-submit">
+                    SEND MESSAGE.
+                </button>
+
+            </form>
+
+
+            <!--
+            04 – Success Message
+            ---------------------------------------
+            -->
+
+            <div id="contact-success"
+                 class="contact-success"
+                 role="status"
+                 hidden>
+
+                <p>THANK YOU FOR YOUR MESSAGE.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!--
+    05 – Ending
+    ---------------------------------------
+    -->
+
+    <section class="contact-ending">
+        <h2>YOU SERVED IT.</h2>
+    </section>
+
+</main>
+
+
+<!--
+06 – Footer
+---------------------------------------
+-->
+
+<footer>
+    <a href="impressum.html">Impressum.</a>
+    <a href="index.html">MIX IT UP.</a>
+    <button id="theme" type="button">Light mode.</button>
+</footer>
+
+
+<!--
+07 – JavaScript
+---------------------------------------
+-->
+
+<script src="script.js"></script>
+<script src="contact.js"></script>
+
+</body>
+
+</html>
